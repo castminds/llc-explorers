@@ -1,0 +1,330 @@
+:root {
+    font-family:
+        'Avenir Next', ui-rounded, 'Trebuchet MS', system-ui, sans-serif;
+    color: #1d1740;
+    background: #fff;
+    font-weight: 650;
+    color-scheme: light;
+    --ink: #1d1740;
+    --red: #ff6b5e;
+    --orange: #ff9a3d;
+    --yellow: #ffd91a;
+    --green: #4fe07a;
+    --blue: #4cc4ff;
+    --purple: #c08bff;
+    --pink: #ff8fc4;
+}
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+}
+button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible,
+a:focus-visible {
+    outline: 4px solid #2334e0;
+    outline-offset: 4px;
+}
+h1:focus {
+    outline: none;
+}
+[hidden] {
+    display: none !important;
+}
+.art {
+    width: 1.2em;
+    height: 1.2em;
+    vertical-align: middle;
+}
+.shell {
+    max-width: 1136px;
+    min-height: 100svh;
+    margin: auto;
+    padding: 0 clamp(16px, 4vw, 52px);
+    display: flex;
+    flex-direction: column;
+}
+header {
+    min-height: 88px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+main {
+    flex: 1;
+    padding: 8px 0 24px;
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 50px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: clamp(1rem, 2.6vw, 1.4rem);
+    font-weight: 900;
+    text-align: left;
+}
+.brand img {
+    width: 48px;
+    height: 48px;
+}
+.utility,
+.back,
+.listen {
+    min-height: 52px;
+    padding: 0 18px;
+    border: 3px solid var(--ink);
+    border-radius: 999px;
+    background: #fff;
+    font-weight: 800;
+}
+.utility {
+    white-space: nowrap;
+}
+.utility .art,
+.listen .art {
+    width: 1.6em;
+    height: 1.6em;
+    margin-right: 4px;
+}
+.hero h1,
+.section-title {
+    margin: 0;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+}
+.hero p {
+    margin: 16px 0 0;
+    font-size: clamp(1.08rem, 2.5vw, 1.4rem);
+}
+.section-title {
+    font-size: clamp(2.2rem, 6vw, 4rem);
+}
+
+/* Each picture sits on a bright circle instead of inside a card. */
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(20px, 3vw, 34px) clamp(12px, 3vw, 36px);
+    margin-top: 30px;
+}
+.card {
+    width: clamp(128px, 25%, 230px);
+    padding: 0;
+    border: 0;
+    background: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.card .icon {
+    width: min(100%, 178px);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--tint);
+}
+.card .icon .art {
+    width: 68%;
+    height: 68%;
+}
+.card strong {
+    margin-top: 10px;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-weight: 900;
+    line-height: 1.15;
+}
+.play {
+    padding: clamp(20px, 4vw, 40px) clamp(12px, 3vw, 32px);
+    background: var(--tint);
+    text-align: center;
+}
+.prompt {
+    margin: 14px 0;
+    font-size: clamp(1.18rem, 3vw, 1.55rem);
+    line-height: 1.35;
+}
+.feedback {
+    min-height: 1.4em;
+    margin: 16px 0 8px;
+    font-size: 1.15rem;
+    font-weight: 800;
+}
+.next {
+    min-height: 56px;
+    padding: 0 28px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 900;
+}
+footer {
+    padding: 20px 0;
+    text-align: center;
+    font-size: 0.95rem;
+}
+footer p {
+    margin: 4px 0;
+}
+.credit {
+    font-size: 0.8rem;
+}
+.credit a {
+    color: inherit;
+}
+@media (prefers-reduced-motion: no-preference) {
+    button {
+        transition: transform 0.12s;
+    }
+    .card:active,
+    .choice:active {
+        transform: scale(0.95);
+    }
+}
+.card:nth-child(7n + 1) {
+    --tint: var(--orange);
+}
+.card:nth-child(7n + 2) {
+    --tint: var(--green);
+}
+.card:nth-child(7n + 3) {
+    --tint: var(--purple);
+}
+.card:nth-child(7n + 4) {
+    --tint: var(--blue);
+}
+.card:nth-child(7n + 5) {
+    --tint: var(--yellow);
+}
+.card:nth-child(7n + 6) {
+    --tint: var(--pink);
+}
+.card:nth-child(7n + 7) {
+    --tint: var(--red);
+}
+.hero {
+    padding: clamp(28px, 5vw, 56px) 16px;
+    background: var(--tint, var(--yellow));
+    text-align: center;
+}
+.hero h1 span {
+    color: #c4122f;
+}
+.back {
+    margin-bottom: 16px;
+}
+.picture {
+    min-height: 1em;
+    margin: 14px 0;
+    font-size: clamp(2.6rem, 8vw, 5rem);
+    line-height: 1.15;
+}
+.finish {
+    font-size: clamp(5rem, 14vw, 8rem);
+}
+.choices {
+    display: grid;
+    grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr));
+    gap: clamp(10px, 2vw, 20px);
+    margin-top: 22px;
+}
+.choice {
+    min-height: 112px;
+    padding: 10px clamp(8px, 2vw, 22px);
+    border: 4px solid transparent;
+    border-radius: 999px;
+    background: #fff;
+    font-size: clamp(2rem, 6.5vw, 4.2rem);
+    font-weight: 900;
+}
+.choice.labeled {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    font-size: clamp(1.05rem, 3vw, 1.5rem);
+}
+.labeled .icon {
+    width: min(100%, 160px);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 8px;
+    border-radius: 50%;
+    background: #fff;
+}
+.labeled .art {
+    width: 70%;
+    height: 70%;
+}
+.choice:disabled {
+    cursor: default;
+    opacity: 0.6;
+}
+.choice.correct {
+    border-color: #0b7a33;
+    background: #c9ffd6;
+    opacity: 1;
+}
+.shape {
+    display: block;
+    width: 60px;
+    height: 60px;
+    margin: 5px auto;
+    background: #1f7bff;
+}
+.circle {
+    border-radius: 50%;
+}
+.triangle {
+    clip-path: polygon(50% 0, 0 100%, 100% 100%);
+}
+.size-small,
+.size-large {
+    display: block;
+    line-height: 1.15;
+}
+.size-small {
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+}
+.size-large {
+    font-size: clamp(3.4rem, 11vw, 6rem);
+}
+.position {
+    display: inline-grid;
+    place-items: center;
+    vertical-align: middle;
+    line-height: 1.05;
+    font-size: clamp(1.7rem, 5vw, 3rem);
+}
+.position-under span:first-child {
+    order: 1;
+}
+.position-beside {
+    grid-auto-flow: column;
+    gap: 0.15em;
+}
+@media (max-width: 540px) {
+    .utility {
+        padding: 0 12px;
+    }
+    .choice {
+        min-height: 92px;
+    }
+}

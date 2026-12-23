@@ -9,9 +9,9 @@ Little Learning Club is a CAST Minds instructional design prototype for early le
 Requires Python 3.10 or later and a browser with JavaScript. Clone the repository and start the server:
 
 ```bash
-git clone https://github.com/castminds/cast-minds-explorers.git
-cd cast-minds-explorers
-python3 app.py
+git clone https://github.com/castminds/llc-explorers.git
+cd llc-explorers
+python3 backend/app.py
 ```
 
 Open [http://localhost:3000](http://localhost:3000). Use `--port 3001` to select a different port. The built-in server is intended for local development and demonstrations.
@@ -36,17 +36,17 @@ During content review, verify the spoken prompt, picture, answer key, and feedba
 
 | Component | Responsibility |
 | --- | --- |
-| `content.json` and `club_content.py` | Define the activity catalog and validate answer indices, facilitator notes, and narration references at startup. |
-| `game.py` | Render the facilitator guide and resolve quiz and exploration interactions. |
-| `app.py` | Serve Python-generated views and their matching offline snapshot. |
-| `browser.js` and `sw.js` | Manage keyboard focus, narration, and offline access. |
+| `backend/content.json` and `backend/club_content.py` | Define the activity catalog and validate answer indices, facilitator notes, and narration references at startup. |
+| `backend/game.py` | Render the facilitator guide and resolve quiz and exploration interactions. |
+| `backend/app.py` | Serve Python-generated views and their matching offline snapshot. |
+| `backend/browser.js` and `backend/sw.js` | Manage keyboard focus, narration, and offline access. |
 
 Python renders the small set of supported activity states at startup. The browser uses the same views online and offline. The facilitator guide and narration are available offline after the first successful online load over HTTPS or localhost.
 
 ## Maintenance and release procedure
 
 1. Update the activity objective and observation prompt when changing an activity. Answer indices start at zero. A picture token such as `🌙|Moon` provides an accessible label. If spoken wording changes, update its narration entry and MP3.
-2. Restart the server and run `python3 -m unittest discover -s tests -v`. Review reported failures before publishing. GitHub Actions runs the Python suite on 3.10 and 3.12.
+2. Restart the server and run `cd backend && python3 -m unittest discover -s tests -v`. Review reported failures before publishing. GitHub Actions runs the Python suite on 3.10 and 3.12.
 3. Verify keyboard navigation, quiz feedback, and narration in the browser. After the service worker activates, switch the browser offline, reload, then open an activity and the facilitator guide.
 4. Review new text, examples, recordings, and test fixtures for personal information before distribution.
 
@@ -58,16 +58,16 @@ The automated tests check application behavior. Learning effectiveness would req
 
 ## Independent reproduction
 
-Choose one quiz round in `content.json`. Predict the feedback and next action for each possible choice. Run the activity and compare the result with your prediction. Follow `read_round` in `club_content.py` and `quiz_screen` in `game.py` to identify where the application validates content and where it responds to a selection.
+Choose one quiz round in `backend/content.json`. Predict the feedback and next action for each possible choice. Run the activity and compare the result with your prediction. Follow `read_round` in `backend/club_content.py` and `quiz_screen` in `backend/game.py` to identify where the application validates content and where it responds to a selection.
 
-To reproduce the Chromium walkthrough, start the server, then run these commands in a separate terminal. The optional test dependency is pinned in `checks/requirements.txt`.
+To reproduce the Chromium walkthrough, start the server, then run these commands in a separate terminal. The optional test dependency is pinned in `backend/checks/requirements.txt`.
 
 ```bash
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install -r checks/requirements.txt
+python -m pip install -r backend/checks/requirements.txt
 python -m playwright install chromium
-python checks/browser.py http://localhost:3000
+python backend/checks/browser.py http://localhost:3000
 ```
 
 ## Catalog quality and evaluation
@@ -80,17 +80,37 @@ Use synthetic examples for software tests. In a caregiver-facilitated session, o
 
 The application is a deterministic Python/browser prototype, not a runtime LLM tutor.
 
+## Project structure
+
+```text
+frontend/               Browser edition published by Netlify
+  index.html
+  src/
+    assets/             Recordings, icons, illustrations, and styles
+    components/         Reusable interface pieces
+    context/            State shared between pages
+    data/               Activities, messages, and recording references
+    pages/              One file per screen
+    services/           Speech
+    utils/              Small helpers
+    main.js
+backend/                Python edition, its tests, and browser checks
+docs/                   README images
+```
+
 ## Deploy to Netlify
 
-The `site/` folder holds CAST Minds Early Explorers, the static browser edition. It has no build step or dependencies and is separate from the Python edition described above.
+The `frontend/` folder holds CAST Minds Early Explorers, the static browser edition. It has no build step or dependencies and is separate from the Python edition described above.
 
 1. In Netlify, choose **Add new project**, then **Import an existing project**, and select this repository.
-2. Keep the detected settings. `netlify.toml` sets the publish folder to `site`.
+2. Keep the detected settings. `netlify.toml` sets the publish folder to `frontend`.
 3. Deploy. Later pushes to the production branch publish automatically.
 
-To preview locally, run `python3 -m http.server 8080 --directory site` and open [http://localhost:8080](http://localhost:8080).
+To preview locally, run `python3 -m http.server 8080 --directory frontend` and open [http://localhost:8080](http://localhost:8080).
 
-Edit `site/` directly to change the Netlify edition. Changes to `content.json` do not carry over. When a file in `site/` changes, also raise the cache version in `site/sw.js`.
+Edit `frontend/src/data/` to change its activities. Changes to `backend/content.json` do not carry over. When a file in `frontend/` changes, also raise the cache version and file list in `frontend/sw.js`.
+
+Illustration credits are listed in `frontend/src/assets/images/CREDITS.md`.
 
 ## Code composition
 
