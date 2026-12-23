@@ -1,4 +1,4 @@
-const CACHE = 'cast-minds-explorers-shell-v2';
+const CACHE = 'cast-minds-explorers-shell-v3';
 // Every file needed to open the site offline. Recordings load as they play.
 const SHELL = [
     '/',
