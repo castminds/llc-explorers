@@ -78,7 +78,7 @@ During content review, verify the spoken prompt, picture, answer key, and feedba
 
 ## Python edition
 
-![Python edition home with the Rocket, Dinosaur, and Bear activity menus](docs/home.png)
+This is the original version of the project, kept for reference. It has an older design and its own copy of the activities. The live site does not use it, and nothing in this section is needed to run or edit the website.
 
 ### Facilitate a session
 
